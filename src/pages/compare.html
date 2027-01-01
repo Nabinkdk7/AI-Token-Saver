@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI Token Saver - Optimization Comparison</title>
+<link rel="stylesheet" href="compare.css">
+</head>
+<body class="ats-compare-page">
+  <header class="cmp-header">
+    <h1>Optimization Comparison</h1>
+    <p class="cmp-sub">Compare original and optimized prompts. Estimates are approximate and offline.</p>
+  </header>
+
+  <div class="cmp-card">
+    <label for="cmp-platform">Token estimation profile (offline heuristic)</label>
+    <select id="cmp-platform" class="cmp-select">
+      <option value="generic" selected>Generic (offline base heuristic)</option>
+      <option value="chatgpt">ChatGPT profile (offline estimate)</option>
+      <option value="claude">Claude profile (offline estimate)</option>
+      <option value="gemini">Gemini profile (offline estimate)</option>
+      <option value="aistudio">Google AI Studio (Gemini profile, offline estimate)</option>
+      <option value="deepseek">DeepSeek profile (offline estimate)</option>
+      <option value="copilot">Microsoft Copilot profile (offline estimate)</option>
+      <option value="perplexity">Perplexity profile (offline estimate)</option>
+    </select>
+    <label for="cmp-input">Original prompt</label>
+    <textarea id="cmp-input" placeholder="Paste or type a prompt to optimize..."></textarea>
+    <div class="cmp-actions">
+      <button type="button" id="cmp-optimize-btn" class="cmp-btn cmp-primary">Optimize &amp; Compare</button>
+      <button type="button" id="cmp-accept-btn" class="cmp-btn">Accept optimized</button>
+      <button type="button" id="cmp-reject-btn" class="cmp-btn">Reject</button>
+      <button type="button" id="cmp-restore-btn" class="cmp-btn">Restore original</button>
+      <button type="button" id="cmp-copy-original-btn" class="cmp-btn">Copy original</button>
+      <button type="button" id="cmp-copy-btn" class="cmp-btn">Copy optimized</button>
+      <button type="button" id="cmp-record-btn" class="cmp-btn">Record optimization event</button>
+    </div>
+    <div id="cmp-feedback" class="cmp-note" aria-live="polite"></div>
+    <p class="cmp-note">Nothing is sent to any AI model and nothing is recorded unless you explicitly click "Record optimization event". Restore original puts the original prompt back in the input box.</p>
+  </div>
+
+  <div class="cmp-grid">
+    <div class="cmp-card">
+      <h2>Original</h2>
+      <pre id="cmp-original-out" class="cmp-out"></pre>
+    </div>
+    <div class="cmp-card">
+      <h2>Optimized</h2>
+      <pre id="cmp-optimized-out" class="cmp-out"></pre>
+    </div>
+  </div>
+
+  <div class="cmp-card">
+    <h2>Results</h2>
+    <div id="cmp-results">Run an optimization to see token estimates.</div>
+  </div>
+
+  <div class="cmp-card">
+    <h2>What changed and why (explanation)</h2>
+    <div id="cmp-explanation"><p class="cmp-note">Run an optimization to see removed items, preserved content, rules applied, and safety validation status.</p></div>
+  </div>
+
+  <div class="cmp-card">
+    <h2>Before / after behavior testing (local &amp; manual)</h2>
+    <p class="cmp-note">AI Token Saver does not call any AI model. Step 1 runs local checks on preserved requirements, output format, technical context, code and log fields. Step 2 gives you a controlled same-model / same-settings protocol to run yourself on the AI platform. Step 3 optionally compares responses you paste back in (processed only in this page, never uploaded).</p>
+    <div class="cmp-actions">
+      <button type="button" id="cmp-behavior-run-btn" class="cmp-btn cmp-primary">1. Run local checks &amp; build test protocol</button>
+      <button type="button" id="cmp-protocol-copy-btn" class="cmp-btn">Copy test protocol</button>
+    </div>
+    <div id="cmp-behavior-local" class="cmp-behavior-box"><p class="cmp-note">Local behavior checks have not run yet.</p></div>
+    <h3 class="cmp-h3">2. Controlled test protocol (run manually on your AI site)</h3>
+    <pre id="cmp-behavior-protocol" class="cmp-out">Run step 1 to generate a protocol for the current original and optimized prompts.</pre>
+
+    <h3 class="cmp-h3">3. Optional pasted-response comparison (local only)</h3>
+    <div class="cmp-grid">
+      <div>
+        <label for="cmp-response-a">Response A (from original prompt)</label>
+        <textarea id="cmp-response-a" class="cmp-resp" placeholder="Paste the response from running the original prompt..."></textarea>
+      </div>
+      <div>
+        <label for="cmp-response-b">Response B (from optimized prompt)</label>
+        <textarea id="cmp-response-b" class="cmp-resp" placeholder="Paste the response from running the optimized prompt..."></textarea>
+      </div>
+    </div>
+    <div class="cmp-actions">
+      <button type="button" id="cmp-compare-responses-btn" class="cmp-btn">Compare pasted responses locally</button>
+    </div>
+    <div id="cmp-behavior-responses" class="cmp-behavior-box"><p class="cmp-note">No responses compared yet.</p></div>
+    <p id="cmp-behavior-disclaimer" class="cmp-disclaimer">Behavior testing disclaimer: different prompts can yield different responses, and even identical prompts can produce varied outputs due to sampling and model updates. Local checks and response-similarity scores are heuristic aids only - they never prove identical model behavior.</p>
+  </div>
+
+<script src="../core/localTokenizer.js"></script>
+<script src="../core/tokenEstimator.js"></script>
+<script src="../core/contentClassifier.js"></script>
+<script src="../core/validationEngine.js"></script>
+<script src="../core/promptAnalyzer.js"></script>
+<script src="../core/promptOptimizer.js"></script>
+<script src="../core/behaviorTester.js"></script>
+<script src="../core/storageManager.js"></script>
+<script src="compare.js"></script>
+</body>
+</html>

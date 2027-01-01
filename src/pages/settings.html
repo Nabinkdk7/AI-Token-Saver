@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI Token Saver Settings</title>
+<link rel="stylesheet" href="settings.css">
+</head>
+<body class="ats-settings">
+  <header class="ats-settings-header">
+    <h1>AI Token Saver Settings</h1>
+    <p class="ats-settings-sub">Write Less. Save Tokens. Keep Meaning.</p>
+  </header>
+
+  <section class="set-card">
+    <h2>Optimization mode</h2>
+    <label><input type="radio" name="mode" value="auto"> Automatic</label>
+    <label><input type="radio" name="mode" value="manual"> Manual</label>
+    <label><input type="radio" name="mode" value="both"> Both</label>
+  </section>
+
+  <section class="set-card">
+    <h2>Master switch</h2>
+    <label class="set-row">
+      <span>Extension enabled (ON/OFF master switch - disables page features and toolbar ON icon)</span>
+      <input type="checkbox" id="enabledToggle" class="set-switch">
+    </label>
+  </section>
+
+  <section class="set-card">
+    <h2>Behavior</h2>
+    <label class="set-row">
+      <span>Automatic optimization suggestions</span>
+      <input type="checkbox" id="autoSuggestToggle" class="set-switch">
+    </label>
+    <label class="set-row">
+      <span>Show original and optimized comparison</span>
+      <input type="checkbox" id="showComparisonToggle" class="set-switch">
+    </label>
+    <label class="set-row">
+      <span>Store prompt text in history (off by default)</span>
+      <input type="checkbox" id="storePromptsToggle" class="set-switch">
+    </label>
+    <label class="set-row" title="Opt-in only. Logs, code, stack traces, JSON and configs are kept verbatim by default. Even when enabled, only runs of spaces/tabs outside quotes on non-stack log lines are collapsed (leading indentation kept); timestamps, error codes, file paths, line numbers, stack frames and quoted strings are never removed.">
+      <span>Compress plain log spacing (opt-in only; never removes timestamps, error codes, paths, line numbers or stack frames)</span>
+      <input type="checkbox" id="compressLogsToggle" class="set-switch">
+    </label>
+    <label class="set-row">
+      <span>Auto debounce interval (milliseconds)</span>
+      <input type="number" id="debounceInput" min="100" max="5000" step="100" value="600">
+    </label>
+  </section>
+
+  <section class="set-card">
+    <h2>Appearance</h2>
+    <label><input type="radio" name="theme" value="dark"> Dark theme</label>
+    <label><input type="radio" name="theme" value="light"> Light theme</label>
+  </section>
+
+  <section class="set-card">
+    <h2>Data management</h2>
+    <button type="button" id="clear-history-btn" class="set-btn set-danger">Clear optimization history</button>
+    <button type="button" id="clear-all-btn" class="set-btn set-danger">Delete all local data and reset settings</button>
+  </section>
+
+  <section class="set-card">
+    <button type="button" id="open-dashboard-btn" class="set-btn set-primary">Open Dashboard</button>
+    <button type="button" id="open-compare-btn" class="set-btn">Open Comparison</button>
+  </section>
+
+  <div id="save-status" class="set-status" aria-live="polite"></div>
+
+<script src="../core/storageManager.js"></script>
+<script src="settings.js"></script>
+</body>
+</html>

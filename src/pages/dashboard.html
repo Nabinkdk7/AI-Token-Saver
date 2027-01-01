@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI Token Saver Dashboard</title>
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="ats-dashboard">
+  <header class="ats-dashboard-header">
+    <h1>AI Token Saver Dashboard</h1>
+    <p class="ats-dashboard-sub">All statistics are calculated from your recorded optimization events.</p>
+    <p class="ats-dashboard-sub">Token counts are approximate offline estimates, not exact model counts or billing figures.</p>
+  </header>
+  <div id="dashboard-content" aria-live="polite">Loading...</div>
+  <div class="ats-dashboard-actions">
+    <button type="button" id="refresh-btn">Refresh</button>
+    <button type="button" id="clear-history-btn">Clear history</button>
+    <button type="button" id="open-settings-btn">Open settings</button>
+    <button type="button" id="open-compare-btn">Open comparison</button>
+  </div>
+<script src="../core/storageManager.js"></script>
+<script src="../core/statisticsManager.js"></script>
+<script src="../adapters/platformRegistry.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>
