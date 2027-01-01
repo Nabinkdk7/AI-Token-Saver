@@ -5,20 +5,46 @@
 AI Token Saver is a Manifest V3 browser extension for **Google Chrome** and **Microsoft Edge** that helps you reduce unnecessary tokens in AI prompts **locally in your browser** while preserving meaning, code, URLs, numbers, names, and structure.
 
 - **Latest version:** `1.1.0`
-- **Official GitHub repository:** `https://github.com/YOUR_GITHUB_USERNAME/AI-Token-Saver`
-- **Official releases:** `https://github.com/YOUR_GITHUB_USERNAME/AI-Token-Saver/releases`
+- **Official GitHub repository:** `https://github.com/Nabinkdk7/AI-Token-Saver`
+- **Official releases:** `https://github.com/Nabinkdk7/AI-Token-Saver/releases`
 
-> Replace `YOUR_GITHUB_USERNAME` with the real GitHub owner before publishing. The extension's update checker uses the same configurable owner/repo values in `src/core/updateManager.js`.
+> The update checker is preconfigured for `Nabinkdk7/AI-Token-Saver` in `src/core/updateManager.js` (`GITHUB_OWNER`, `GITHUB_REPO`). Update checks query GitHub Releases for that repository and need a published GitHub Release containing `AI-Token-Saver.zip` (and ideally `AI-Token-Saver.zip.sha256`); until a release exists there, checks will honestly report that no release was found.
 
 ## What AI Token Saver does
 
-- Optimizes prompts locally (no backend, no account, no API keys).
-- Preserves meaning and protects code blocks, inline code, URLs, numbers, quoted strings, names, and important structure.
-- Supports **Automatic**, **Manual**, and **Both** optimization modes.
-- Shows a before/after comparison and approximate offline token savings estimate.
-- Lets you apply, reject, or restore the original prompt.
-- Includes a Dashboard, Settings page, Comparison page, and Update Center.
-- Uses a persistent master ON/OFF switch and truthful toolbar icon/badge states.
+- Optimizes prompts locally (no backend, no account, no API keys, no remote JavaScript, no `eval`).
+- Supports **Automatic**, **Manual**, and **Both** optimization modes, plus a persistent master ON/OFF switch and truthful toolbar icon/badge states.
+- **Content-aware safety:** classifies prose, fenced and indented code, inline code, JSON, technical configs, stack traces, error logs, URLs, and quoted strings. Protected technical spans are kept **verbatim by default**.
+- **Transparent rules** (`AI.PromptOptimizer.RULES`):
+  - collapses runs of spaces/tabs in plain prose (never inside protected segments);
+  - removes redundant sentence openers (e.g. "Note that", "In my opinion", "Please note");
+  - removes discourse filler words (`just`, `actually`, `basically`, `really`, `very`, etc.) and speaker-framing hedges (`I think that`, `in my opinion`) outside protected spans;
+  - removes exact duplicate instructions (ignoring case/punctuation) while always keeping one copy.
+  - Never removes negations (`not`, `never`, `no`), modal verbs (`can`, `should`, `must`), `important`, or uncertainty words like `maybe`/`perhaps`.
+- **Semantic and constraint validation:** `ValidationEngine` checks preserved constraint/negation markers, format keywords and numeric limits, code/inline code/URLs/quotes/numbers, JSON/config/stack-trace blocks, Devanagari (Nepali) characters, and content words.
+- **Safe fallback:** if validation fails, the candidate is empty, or the offline token estimate shows no token saving (`savedTokens <= 0`), the exact original prompt is kept (`validation-failed`, `no-change`, or `no-token-savings`).
+- **Explanation panel** everywhere optimization is offered (in-page suggestion widget, manual comparison overlay, post-apply bar, popup manual box, Comparison page): shows what was removed, what was preserved, why (which rules ran), estimated token reduction, and safety validation status.
+- **User controls:** Accept / Approve, Reject, Restore original, Copy original, and Copy optimized. Nothing is auto-sent or silently overwritten; copy actions never record events. Aggregate stats are recorded only on Apply/Approve, explicit Record click, or popup Copy result (once per changed result). Prompt text is stored only if `Store prompt text in history` is explicitly enabled.
+- **Honest offline token measurement:** original, optimized, saved tokens, and reduction % come from a local heuristic estimator with provider-specific adjustments (`TokenEstimator` / `localTokenizer`). Results are labeled **Offline estimate** / approximate offline estimates — they are **not** official model tokenizer counts or billing figures, and savings of `0` (or negative) are reported truthfully.
+- **Before / after behavior testing** (Comparison page):
+  1. Local checks for preserved constraints/requirements, output format instructions, technical terms/URLs/numbers, code, and error-log fields.
+  2. A controlled **same-model / same-settings** manual protocol (identical model snapshot, temperature, top_p, system prompt, seed where supported, fresh sessions, repeated runs).
+  3. Optional pasted-response comparison (vocabulary overlap, length, structure/format differences, numbers). Processed locally on the page; never uploaded.
+- Includes a Dashboard, Settings page, Comparison page, and Update Center, with dark and light themes.
+
+## Limitations (please read)
+
+- **Semantic preservation is heuristic, not a proof.** Local checks reduce accidental loss of constraints, numbers, formats, and technical content, but no automated rule can guarantee perfect semantic equivalence for every phrasing. That is why the original is kept on any failed check and why you always review before applying.
+- **Different prompts can yield different responses** from an AI model — and the same prompt can yield different responses on different runs. Similar wording or structure between two responses never proves identical model behavior. Use the controlled protocol and repeated runs, and judge task outcomes yourself.
+- **Token counts are offline estimates.** Provider-specific local heuristics adjust for features like code fences, URLs, or quotes, but they are not OpenAI/Anthropic/Google/DeepSeek tokenizer runs. Real provider tokenization can differ from these estimates.
+- **Logs, code, JSON and configs are never rewritten by default.** Optional log compression (below) is off by default.
+
+## Optional log compression (opt-in, off by default)
+
+- Setting: `compressLogs` (Settings page > Behavior, or the popup toggle "Compress plain log spacing").
+- Default is **OFF**: log lines and stack traces are protected verbatim like code.
+- Even when **ON**, it only collapses runs of spaces/tabs **outside quotes on plain non-stack log lines** (leading indentation is preserved).
+- It **never** removes or alters timestamps, error codes, file paths, line numbers, stack frames, exception/trace headers, or quoted strings. `ValidationEngine` verifies log fields and non-whitespace content are preserved; otherwise the original prompt is kept.
 
 ## Supported browsers
 
@@ -158,7 +184,7 @@ Build outputs:
 
 ### Publish a GitHub release
 
-1. Set `GITHUB_OWNER` in `src/core/updateManager.js`.
+1. Confirm `GITHUB_OWNER` (`Nabinkdk7`) in `src/core/updateManager.js` and fallback in `src/background/background.js`.
 2. Update `manifest.json` and `package.json` versions.
 3. Run tests and build.
 4. Create a GitHub Release tag like `v1.1.0`.
