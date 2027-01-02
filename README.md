@@ -1,4 +1,4 @@
-﻿# AI Token Saver
+# AI Token Saver
 
 **Write Less. Save Tokens. Keep Meaning.**
 
@@ -93,30 +93,32 @@ Then load `ai-token-saver/dist/ai-token-saver/` (or the extracted ZIP) as an unp
 
 ## Update instructions
 
-AI Token Saver includes a built-in **Update Center** (popup) and checks the official GitHub Releases API for the configured repository.
+AI Token Saver includes a built-in **Update Center** (popup + Settings page status) and checks the official GitHub Releases API for the configured repository.
 
 ### How update checks work
 
 - Checks on browser startup.
 - Checks periodically (rate-limited; default every 6 hours via alarm).
-- Checks when the popup opens (rate-limited).
-- Uses the official GitHub API endpoint: `https://api.github.com/repos/<OWNER>/<REPO>/releases/latest`
+- Checks when the popup opens (rate-limited). You can also force a check from the popup or Settings page.
+- Uses the official GitHub API endpoint: https://api.github.com/repos/<OWNER>/<REPO>/releases/latest
 - Compares versions using semantic versioning.
 - Caches the last successful check and does not repeatedly notify for the same release.
+- If no GitHub Release is published yet, the extension reports that clearly (it does not fake an update).
 
 ### If a new version is available
 
 The extension can:
-- Show a browser notification.
-- Show an `UPD` badge when there is room (core ON/OFF/! tab-state badges keep priority).
-- Show Update Center details: installed version, latest version, status, release notes, last checked time.
+- Show a browser notification (clicking it opens the official release page).
+- Show an UPD badge when there is room (core ON/OFF/! tab-state badges keep priority).
+- Show Update Center details: installed version, latest version, install type, status, release notes, last checked time.
+- Show step-by-step update instructions based on install type (store vs unpacked/manual).
 
 ### Store-installed extensions (Chrome Web Store / Edge Add-ons)
 
 - Use the browser's official extension update mechanism.
-- The **Update Now** button runs a browser update check (`chrome.runtime.requestUpdateCheck`) when supported.
+- The **Update Now** button runs a browser update check (chrome.runtime.requestUpdateCheck) when supported.
 - The extension will **not** claim an update is installed until the browser confirms the installed version.
-- You can also open the official GitHub release page for release notes.
+- If the GitHub release is newer than the store listing, the extension explains that store installs must wait for the browser/store rollout.
 
 ### Manual/unpacked installs
 
@@ -125,11 +127,11 @@ The extension can:
 - After verification, the ZIP is saved to your computer.
 - Manual install is still required (browser security prevents silent self-replacement):
   1. Extract the downloaded ZIP.
-  2. Replace the old extension folder with the extracted folder.
-  3. Open `chrome://extensions` / `edge://extensions`.
+  2. Replace the old extension folder with the extracted folder (the folder containing manifest.json).
+  3. Open chrome://extensions / edge://extensions (the popup has an **Open Extensions Page** button).
   4. Click **Reload** for AI Token Saver.
   5. Reload open AI tabs.
-- The version is considered updated only after the browser loads the new version.
+- The version is considered updated only after the browser loads the new version (confirm in the Update Center).
 
 ## Privacy information
 
@@ -202,3 +204,4 @@ npm run build
 ## License
 
 See [LICENSE](LICENSE).
+
